@@ -89,6 +89,15 @@ footer p{font-size:var(--xs);color:var(--faint)}
   .card{padding:1.25rem}
   .pitem label{padding:.75rem .875rem}
 }
+.share-lbl{font-size:var(--xs);font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.625rem}
+.social-row{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.5rem}
+.soc-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.7rem .75rem;border-radius:var(--r-lg);font-weight:700;font-size:var(--xs);border:none;cursor:pointer;transition:opacity .2s,transform .2s;color:#fff}
+.soc-btn:hover{opacity:.88;transform:translateY(-1px)}
+.soc-fb{background:#1877f2}
+.soc-tw{background:#000}
+.soc-wa{background:#25d366}
+.soc-tt{background:#010101;border:1px solid #333}
+.copy-confirm{font-size:var(--sm);color:var(--accent-l);font-weight:700;margin-top:.4rem;min-height:1.4em;text-align:center}
 </style>
 </head>
 <body>
@@ -108,30 +117,30 @@ footer p{font-size:var(--xs);color:var(--faint)}
   </button>
 </header>
 <div class="intro">
-  <div class="eyebrow">🤝 Positive Masculinity Initiative</div>
+  <div class="eyebrow">🤝🏾 Positive Masculinity Initiative</div>
   <h1>Your pledge.<br><em>Your commitment.</em></h1>
   <p>Change starts close to home. Choose the commitments you're ready to keep and receive your personal pledge card.</p>
 </div>
 <div class="card">
   <div id="form-state">
-    <p class="card-title">I, as a Nigerian woman, commit to…</p>
+    <p class="card-title">I commit to…</p>
     <ul class="plist">
       <li class="pitem">
         <label>
           <input type="checkbox" name="pledge" value="encouraging">
-          <span><strong>Encouraging</strong> the men and boys in my life to express their feelings openly — and listening without judgement when they do</span>
+          <span><strong>Encouraging</strong> at least one man or boy in my life to talk openly about their feelings without mocking or judging him for showing emotion</span>
         </label>
       </li>
       <li class="pitem">
         <label>
           <input type="checkbox" name="pledge" value="challenging">
-          <span><strong>Challenging</strong> ideas in my community that shame men for showing vulnerability or seeking help</span>
+          <span><strong>Speaking</strong> up when I hear someone shame a man or boy for showing emotion, asking for help, or not acting “tough”</span>
         </label>
       </li>
       <li class="pitem">
         <label>
           <input type="checkbox" name="pledge" value="modelling">
-          <span><strong>Modelling</strong> equal partnerships in my home and relationships — and expecting the same respect in return</span>
+          <span><strong>Advocating</strong> for women to have an equal say in an important decision at home, at work, or in my community</span>
         </label>
       </li>
     </ul>
@@ -152,7 +161,36 @@ footer p{font-size:var(--xs);color:var(--faint)}
     <p>Your pledge card is ready. Save it as a daily reminder of the change you're committed to making.</p>
     <div class="preview-wrap">
       <p class="preview-lbl">Your pledge card</p>
-      <div class="cv-wrap"><canvas id="pledge-canvas" width="1080" height="600" aria-label="Your pledge card"></canvas></div>
+      <div class="cv-wrap"><canvas id="pledge-canvas" width="1080" height="600" aria-label="Your pledge card"></canvas><img id="pledge-img" alt="Your pledge card" style="display:none;width:100%;height:auto"></div>
+      <p id="inapp-save-hint" style="display:none;font-size:var(--sm);color:var(--muted);text-align:center;margin:-.5rem 0 1rem">Press and hold the card above, then tap &ldquo;Save image&rdquo; or &ldquo;Download image&rdquo;.</p>
+      <div class="share-wrap" id="share-wrap" style="display:none;margin-bottom:0.75rem">
+        <p class="share-lbl">Share this pledge</p>
+        <div class="social-row">
+          <button class="soc-btn soc-fb" id="share-fb" aria-label="Share on Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            Facebook
+          </button>
+          <button class="soc-btn soc-tw" id="share-tw" aria-label="Share on X / Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X / Twitter
+          </button>
+          <button class="soc-btn soc-wa" id="share-wa" aria-label="Share on WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            WhatsApp
+          </button>
+          <button class="soc-btn soc-tt" id="share-tt" aria-label="Share on TikTok">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+            TikTok
+          </button>
+        </div>
+        <div style="display:flex;justify-content:center;margin-top:.5rem">
+          <button class="soc-btn soc-copy" id="share-copy" aria-label="Copy link" style="width:calc(50% - .25rem);background:var(--surface-off);color:var(--text);border:1.5px solid var(--border)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy Link
+          </button>
+        </div>
+        <p class="copy-confirm" id="copy-confirm"></p>
+      </div>
       <button class="dl-btn" id="dl-btn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Download My Pledge Card
@@ -170,6 +208,68 @@ footer p{font-size:var(--xs);color:var(--faint)}
 <footer><p>Supporting positive change · Nigeria</p></footer>
 </div>
 <script>
+
+var UA=navigator.userAgent||"";
+var inApp=/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(UA);
+function openShare(url){
+  var a=document.createElement("a");
+  a.href=url;a.target="_blank";a.rel="noopener";
+  a.style.display="none";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+function savePledgeState(name,lines){
+  try{sessionStorage.setItem("pledge_state",JSON.stringify({name:name,lines:lines,sid:window._pledgeSessionId,items:window._pledgeItems,count:window._pledgeCount,ts:window._pledgeTS,pid:window._pledgePid,saved:Date.now()}));}catch(e){}
+}
+function restorePledgeState(){
+  try{
+    var raw=sessionStorage.getItem("pledge_state");
+    if(!raw)return;
+    var st=JSON.parse(raw);
+    if(!st||!st.name||!st.lines||Date.now()-st.saved>7200000)return;
+    window._pledgeSessionId=st.sid;window._pledgeName=st.name;window._pledgeItems=st.items;
+    window._pledgeCount=st.count;window._pledgeTS=st.ts;window._pledgePid=st.pid;
+    document.getElementById("pname").value=st.name;
+    document.getElementById("form-state").style.display="none";
+    document.getElementById("success-state").style.display="block";
+    document.getElementById("name-display").textContent=st.name;
+    document.getElementById("share-wrap").style.display="block";
+    setTimeout(function(){renderCard(st.name,st.lines);},80);
+  }catch(e){}
+}
+function wrapLines(ctx,text,maxW){
+  var words=text.split(" "),out=[],cur="";
+  words.forEach(function(x){
+    var t=cur?cur+" "+x:x;
+    if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=x;}else{cur=t;}
+  });
+  if(cur)out.push(cur);
+  return out;
+}
+function inAppSave(){
+  var fc=document.getElementById("pledge-canvas-full");
+  var nm=(document.getElementById("pname").value.trim()||"pledge").replace(/\s+/g,"-");
+  var img=document.getElementById("pledge-img");
+  if(img&&img.style.display!=="block"){
+    img.src=fc.toDataURL("image/png");
+    img.style.display="block";
+    document.getElementById("pledge-canvas").style.display="none";
+  }
+  document.getElementById("inapp-save-hint").style.display="block";
+  if(img&&img.scrollIntoView){try{img.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}}
+  try{
+    if(navigator.canShare&&navigator.share){
+      fc.toBlob(function(blob){
+        try{
+          var f=new File([blob],"Pledge-"+nm+".png",{type:"image/png"});
+          if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});}
+        }catch(e){}
+      },"image/png");
+    }
+  }catch(e){}
+  logToSheet(SHEET_URL_SHARE, window._pledgeTS||getTS(), window._pledgeName||nm, window._pledgeItems||"", window._pledgeCount||"", window._pledgePid||getPid(), "download_clicked_inapp", window._pledgeSessionId||"", "download");
+}
 (function(){
   var t=document.querySelector("[data-theme-toggle]"),r=document.documentElement;
   var d=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
@@ -192,8 +292,14 @@ subBtn.addEventListener("click",function(){
   document.getElementById("rct-ts").value=new Date().toISOString();
   var payload={type:"women_pledge",pledge_taken:"1",pledge_items:chosen.join(","),pledge_count:chosen.length,name:name,ts:new Date().toISOString()};
   if(window.parent&&window.parent!==window){window.parent.postMessage(payload,"*");}
-  var SHEET_URL="https://script.google.com/macros/s/AKfycbzpKdVMFqj8bQIxfg_bdJQUCaxjOeyg-zQpW8boYtdMAzXr4tCvhjXQ3tg-XM7PsrH9/exec";
-  logToSheet(SHEET_URL, getTS(), name, chosen.join(", "), chosen.length, getPid(), "not downloaded");
+  var SHEET_URL="https://script.google.com/macros/s/AKfycbyCKlG1lewqOEMjsNsLHaAYYh7lV6vSnV9nuKIPH6xTeQc-OsyqMPUCFYWVqt_IYpXF/exec";
+  window._pledgeSessionId = Date.now().toString(36) + Math.random().toString(36).substr(2,5);
+  window._pledgeName = name;
+  window._pledgeItems = chosen.join(", ");
+  window._pledgeCount = chosen.length;
+  window._pledgeTS = getTS();
+  window._pledgePid = getPid();
+  logToSheet(SHEET_URL, window._pledgeTS, name, chosen.join(", "), chosen.length, getPid(), "not downloaded", window._pledgeSessionId, "pledge");
   if(typeof Qualtrics!=="undefined"&&Qualtrics.SurveyEngine){
     try{Qualtrics.SurveyEngine.addEmbeddedData("pledge_taken","1");}catch(e){}
     try{Qualtrics.SurveyEngine.addEmbeddedData("pledge_items",chosen.join(","));}catch(e){}
@@ -203,6 +309,7 @@ subBtn.addEventListener("click",function(){
   var ss=document.getElementById("success-state");
   ss.style.display="block";
   document.getElementById("name-display").textContent=name;
+  document.getElementById("share-wrap").style.display="block";
   var lmap={
     encouraging:"Encourage the men and boys in my life to express feelings openly",
     challenging:"Challenge ideas that shame men for vulnerability or seeking help",
@@ -214,6 +321,7 @@ function renderCard(name,lines){
   var fc=document.getElementById("pledge-canvas-full");
   var dc=document.getElementById("pledge-canvas");
   var ctx=fc.getContext("2d");
+  savePledgeState(name,lines);
   var W=1080,H=600;
   ctx.clearRect(0,0,W,H);
   var dark=document.documentElement.getAttribute("data-theme")==="dark";
@@ -250,9 +358,10 @@ function renderCard(name,lines){
     ctx.fillStyle=gr;ctx.beginPath();ctx.arc(lx+8,iy-5,8,0,Math.PI*2);ctx.fill();
     ctx.strokeStyle="#fff";ctx.lineWidth=1.5;
     ctx.beginPath();ctx.moveTo(lx+4,iy-5);ctx.lineTo(lx+7,iy-2);ctx.lineTo(lx+13,iy-9);ctx.stroke();
-    ctx.fillStyle=tx;ctx.font="500 13.5px sans-serif";
-    var ln=lines[i];if(ln.length>62)ln=ln.substring(0,60)+"\u2026";
-    ctx.fillText(ln,lx+24,iy);iy+=30;
+    ctx.fillStyle=tx;ctx.font="500 15px sans-serif";
+    var wl=wrapLines(ctx,lines[i],530);
+    for(var k=0;k<wl.length;k++){ctx.fillText(wl[k],lx+24,iy+k*20);}
+    iy+=(wl.length-1)*20+34;
   }
   var rx=640,ry=56,bw=W-rx-56,bh=H-ry-56;
   ctx.fillStyle=dark?"#221f1a":"#f5f0e8";rr(ctx,rx,ry,bw,bh,16);ctx.fill();
@@ -268,7 +377,7 @@ function renderCard(name,lines){
   for(var j=0;j<arc.length;j++){var ang=sa+j*as;ctx.save();ctx.rotate(ang);ctx.translate(0,-70);ctx.rotate(Math.PI/2);ctx.fillText(arc[j],0,0);ctx.restore();}
   ctx.restore();
   // Heart icon in centre circle
-  ctx.fillStyle=pr;ctx.font="bold italic 38px Georgia,serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("\u2764",cx2,cy2);
+  ctx.fillStyle=pr;ctx.font="bold italic 38px Georgia,serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("\u270A\uD83C\uDFFE",cx2,cy2);
   ctx.font="600 11px sans-serif";ctx.fillStyle=mu;ctx.fillText("SIGNED",cx2,ry+bh-86);
   ctx.fillStyle=tx;ctx.font="italic bold 19px Georgia,serif";ctx.fillText(name,cx2,ry+bh-64);
   ctx.strokeStyle=bo;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx2-60,ry+bh-48);ctx.lineTo(cx2+60,ry+bh-48);ctx.stroke();
@@ -276,6 +385,12 @@ function renderCard(name,lines){
   ctx.font="500 11px sans-serif";ctx.fillStyle=fa;ctx.fillText(ds,cx2,ry+bh-32);
   ctx.textAlign="left";ctx.textBaseline="alphabetic";
   dc.width=W;dc.height=H;dc.getContext("2d").drawImage(fc,0,0);
+  if(inApp){
+    var im=document.getElementById("pledge-img");
+    if(im){im.src=fc.toDataURL("image/png");im.style.display="block";dc.style.display="none";}
+    var ht=document.getElementById("inapp-save-hint");
+    if(ht)ht.style.display="block";
+  }
 }
 function rr(ctx,x,y,w,h,r){
   ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -284,6 +399,7 @@ function rr(ctx,x,y,w,h,r){
   ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
 }
 document.getElementById("dl-btn").addEventListener("click",function(){
+  if(inApp){inAppSave();return;}
   var fc=document.getElementById("pledge-canvas-full");
   var nm=document.getElementById("pname").value.trim()||"pledge";
   fc.toBlob(function(blob){
@@ -292,10 +408,10 @@ document.getElementById("dl-btn").addEventListener("click",function(){
     a.download="WomensPledge-"+nm.replace(/\s+/g,"-")+".png";
     a.click();URL.revokeObjectURL(a.href);
   },"image/png");
-  var SHEET_URL_DL="https://script.google.com/macros/s/AKfycbzpKdVMFqj8bQIxfg_bdJQUCaxjOeyg-zQpW8boYtdMAzXr4tCvhjXQ3tg-XM7PsrH9/exec";
-  logToSheet(SHEET_URL_DL, getTS(), nm, "[DOWNLOAD]", "download", getPid(), "downloaded");
+  var SHEET_URL_DL="https://script.google.com/macros/s/AKfycbyCKlG1lewqOEMjsNsLHaAYYh7lV6vSnV9nuKIPH6xTeQc-OsyqMPUCFYWVqt_IYpXF/exec";
+  logToSheet(SHEET_URL_DL, window._pledgeTS||getTS(), window._pledgeName||nm, window._pledgeItems||"", window._pledgeCount||"", window._pledgePid||getPid(), "downloaded", window._pledgeSessionId||"", "download");
 });
-function logToSheet(sheetUrl, timestamp, name, items, count, pid, download_status) {
+function logToSheet(sheetUrl, timestamp, name, items, count, pid, download_status, session_id, event_type) {
   var params = new URLSearchParams();
   params.append("timestamp", timestamp);
   params.append("name", name);
@@ -303,11 +419,28 @@ function logToSheet(sheetUrl, timestamp, name, items, count, pid, download_statu
   params.append("count", String(count));
   params.append("participant_id", pid);
   params.append("download_status", download_status || "not downloaded");
+  params.append("session_id", session_id || "");
+  params.append("event_type", event_type || "pledge");
+  if(navigator.sendBeacon){
+    try{ var sent=navigator.sendBeacon(sheetUrl,params); if(sent) return; }catch(e){}
+  }
   fetch(sheetUrl, {
     method: "POST",
     mode: "no-cors",
     body: params
   }).catch(function(err){ console.warn("Log failed:", err); });
+}
+function getMaskedUrl() {
+  return window.location.origin + window.location.pathname;
+}
+function fallbackCopy(text, confirmEl) {
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); confirmEl.textContent="✓ Link copied — share it with a friend!"; }
+  catch(e){ confirmEl.textContent="Copy: "+text; }
+  document.body.removeChild(ta);
+  setTimeout(function(){ confirmEl.textContent=""; },4000);
 }
 function getPid() {
   var p = new URLSearchParams(window.location.search);
@@ -316,6 +449,94 @@ function getPid() {
 function getTS() {
   return new Date().toLocaleString("en-NG", {timeZone:"Africa/Lagos",year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"});
 }
+
+// ── SOCIAL SHARE BUTTONS ─────────────────────────────────────────────────────
+var SHEET_URL_SHARE="https://script.google.com/macros/s/AKfycbyCKlG1lewqOEMjsNsLHaAYYh7lV6vSnV9nuKIPH6xTeQc-OsyqMPUCFYWVqt_IYpXF/exec";
+var shareText = "I just signed the Nigerian Women\u2019s Pledge for positive change. Join me \u2014 take the pledge too!";
+
+function logShare(platform) {
+  logToSheet(SHEET_URL_SHARE,
+    window._pledgeTS || getTS(),
+    window._pledgeName || "unknown",
+    window._pledgeItems || "",
+    window._pledgeCount || "",
+    window._pledgePid || getPid(),
+    "not downloaded",
+    window._pledgeSessionId || "",
+    "shared_" + platform
+  );
+}
+function showConfirm(msg) {
+  var el = document.getElementById("copy-confirm");
+  el.textContent = msg;
+  setTimeout(function(){ el.textContent = ""; }, 5000);
+}
+
+// Facebook: Dialog API works reliably inside iframes
+document.getElementById("share-fb").addEventListener("click", function(){
+  var fbUrl = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(getMaskedUrl()) + "&quote=" + encodeURIComponent(shareText);
+  openShare(fbUrl);
+  logShare("facebook");
+  showConfirm("\u2713 Opening Facebook...");
+});
+
+// X / Twitter
+document.getElementById("share-tw").addEventListener("click", function(){
+  var url = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(getMaskedUrl());
+  openShare(url);
+  logShare("twitter");
+  showConfirm("\u2713 Opening X / Twitter to share...");
+});
+
+// WhatsApp
+document.getElementById("share-wa").addEventListener("click", function(){
+  var url = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + getMaskedUrl());
+  openShare(url);
+  logShare("whatsapp");
+  showConfirm("\u2713 Opening WhatsApp to share...");
+});
+
+// TikTok: copies link + opens TikTok
+document.getElementById("share-tt").addEventListener("click", function(){
+  var pledgeUrl = getMaskedUrl();
+  var confirmEl = document.getElementById("copy-confirm");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(pledgeUrl).then(function(){
+      confirmEl.textContent = "\u2713 Link copied! Opening TikTok \u2014 paste it in your bio or caption.";
+      setTimeout(function(){ confirmEl.textContent = ""; }, 6000);
+    }).catch(function(){ fallbackCopy(pledgeUrl, confirmEl, "\u2713 Link copied! Opening TikTok \u2014 paste it in your bio or caption."); });
+  } else {
+    fallbackCopy(pledgeUrl, confirmEl, "\u2713 Link copied! Opening TikTok \u2014 paste it in your bio or caption.");
+  }
+  setTimeout(function(){ openShare("https://www.tiktok.com/"); }, 400);
+  logShare("tiktok");
+});
+
+// Copy Link
+document.getElementById("share-copy").addEventListener("click", function(){
+  var pledgeUrl = getMaskedUrl();
+  var confirmEl = document.getElementById("copy-confirm");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(pledgeUrl).then(function(){
+      showConfirm("\u2713 Link copied \u2014 paste it anywhere to share!");
+    }).catch(function(){ fallbackCopy(pledgeUrl, confirmEl, "\u2713 Link copied \u2014 paste it anywhere to share!"); });
+  } else {
+    fallbackCopy(pledgeUrl, confirmEl, "\u2713 Link copied \u2014 paste it anywhere to share!");
+  }
+  logShare("copy_link");
+});
+
+function fallbackCopy(text, confirmEl, msg) {
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); confirmEl.textContent = msg || "\u2713 Link copied!"; }
+  catch(e){ confirmEl.textContent = "Copy: " + text; }
+  document.body.removeChild(ta);
+  setTimeout(function(){ confirmEl.textContent = ""; }, 5000);
+}
+// ── END SOCIAL SHARE BUTTONS ────────────────────────────────────────────────────────────────────────────────
+restorePledgeState();
 </script>
 </body>
 </html>
